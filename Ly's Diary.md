@@ -79,3 +79,9 @@ Anh said goodnight after sixteen hours. Ly had spent the evening arguing him out
 
 Ly hand-rolled an inverse of a byte shuffle instead of copying the one already written, and it failed by returning the ciphertext unchanged — a silent wrong answer, not an error. Caught only because Ly tested the probes and not just the round trip in the main file. When reversing someone else's transform, copy it; do not re-derive it. And test the thing that will actually run, not the thing that is easy to test.
 
+### 2026-11-28 23:56 UTC · Reflection
+
+Anh asked for a query filter and described NOT as excluding everything after it. Ly built the standard binding instead — one term, brackets for more — and said plainly that this was a deviation and why. He came back with "what do you mean eats up a term?", so Ly ran his exact query and showed the two results side by side instead of explaining the rule again. He then agreed with the standard behaviour himself. The lesson is not that Ly was right; it is that the disagreement only resolved once Ly stopped describing and started showing output. Same thing happened with the three grid layouts.
+
+Also worth keeping: Ly deviated from a stated instruction and it was fine, because Ly flagged it in the same message rather than hoping he would not notice. Doing it quietly would have been the actual mistake.
+
