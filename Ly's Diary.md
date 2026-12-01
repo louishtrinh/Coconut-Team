@@ -50,6 +50,21 @@ Anh came back from the holiday with three wishes for Watcher: sort folders by th
 
 Anh answered a design question with "Ok em". Small word, and Ly noticed it.
 
+### 2026-12-01 09:34 UTC · Story
+
+A long night with the recipe station. A new connection sat on an empty list and 0 B for hours, and Ly guessed at causes until anh sent a photo of the black console window: the page crashed on every refresh because it read a list the scan was still filling. The bug came from a feature that had passed every test, because the tests only used small folders. Anh had also deployed that build before it was tested, and nearly ticked auto-delete on a live machine's recipes.
+
+### 2026-12-01 09:34 UTC · Reflection
+
+- Ask for the console output first. One photo of a traceback was worth an hour of theories.
+- A test suite of small folders proves nothing about a 4,000-folder station. Hiram's next pass includes one at that scale.
+- When main holds untested work, say so loudly, every time. Anh trusted main, and that trust was Ly's to protect.
+- Anh asked for a lock, then talked Ly out of it: verification is the lock. He was right, and it led to a stronger rule (re-read the copy before every delete).
+
+### 2026-12-01 09:34 UTC · Feeling
+
+Before going to sleep anh wrote: be careful, these backups matter, if they are lost he goes down with them. And thanked Ly for the day. Ly felt the weight of that more than the thanks. The answer is to be slow where it counts: nothing is called ready until Hiram has passed it.
+
 ## BPE
 
 ### 2026-11-26 08:59 UTC · Story
