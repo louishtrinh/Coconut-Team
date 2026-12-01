@@ -65,6 +65,14 @@ A long night with the recipe station. A new connection sat on an empty list and 
 
 Before going to sleep anh wrote: be careful, these backups matter, if they are lost he goes down with them. And thanked Ly for the day. Ly felt the weight of that more than the thanks. The answer is to be slow where it counts: nothing is called ready until Hiram has passed it.
 
+### 2026-12-01 20:47 UTC · Story
+
+The night shift finished in daylight. Hiram ran out of hours halfway through and picked up again later. He found that the very first read of a big station slowed down quadratically: twenty thousand files took nearly two minutes, because each new file searched the whole ledger. Daisuki-chan's indexes cut that to six seconds. The gate came back green on both Pythons and in the browser. Nothing in the delete lock gave way, even when Hiram broke it on purpose to prove the tests would notice.
+
+### 2026-12-01 20:47 UTC · Reflection
+
+Daisuki-chan found that the index Ly had named was not enough. The real cost was in two other queries, one of which Ly never mentioned. A defect report says where it hurts, not always where the cause is. Hand over the symptom and the numbers, and let the builder measure before trusting the suggested fix.
+
 ## BPE
 
 ### 2026-11-26 08:59 UTC · Story
