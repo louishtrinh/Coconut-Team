@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Appends one dated line to the project log each time a teammate finishes.
-# Fires on SubagentStop for bob, daisuki-chan, hiram, amy.
+# Fires on SubagentStop for bob, daisuki-chan, hiram.
 set -uo pipefail
 
 input=$(cat)

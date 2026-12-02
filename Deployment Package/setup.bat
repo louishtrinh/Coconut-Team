@@ -125,7 +125,7 @@ echo   3^) In Claude Code:  /plugin marketplace add %MARKET%
 echo                       /plugin install coconut-team@coconut
 echo                       /plugin install modern-web-guidance@coconut
 echo                       /reload-plugins
-echo   4^) Check with /agents - Bob, Daisuki-chan, Hiram, Amy should be listed.
+echo   4^) Check with /agents - Bob, Daisuki-chan, Hiram should be listed.
 echo.
 goto done
 

@@ -1,4 +1,4 @@
-<!-- coconut-rules v0.2.2 -->
+<!-- coconut-rules v0.3.0 -->
 # CLAUDE.md
 
 Rules for every session and agent in this project. They lean cautious; for trivial tasks, use judgment.
@@ -81,29 +81,32 @@ Before any official run, ask Big Coconut for permission to run a QA pass, then i
 - One pass and one fix loop; a second pass only for a severity-1 defect inside scope.
 - Never report a build ready, or summarize a QA pass, that Hiram has not actually run.
 - Hiram tests what the Linux sandbox can run; the Windows path (`setup.bat`, `Launch.bat`, `release.bat`, `deploy.bat`, GUI) runs only on Big Coconut's machine.
+- **Scale (Big Coconut, 2026-12-02):** a change that scans, copies, moves, deletes or records data is tested at floor size (thousands of folders, tens of thousands of files), not only on small fixtures. Small fixtures hide races and quadratic work.
+- **Field check:** what no session can run (an old Windows PC, a real share) Big Coconut checks in the field before he turns on any destructive feature. Ly lists those checks with each release.
 
 ## 14. The team
 
-Four agents in the `coconut-team` plugin (marketplace `coconut`, repo `louishtrinh/Coconut-Team`), invoked namespaced: `coconut-team:bob`. Each starts fresh and sees only its delegation prompt and the disk, so every handoff is written down. Never copy them into `.claude/agents/`: a same-named project agent silently overrides the plugin. If the team is missing in a web session, see `docs/USING-THE-TEAM.md` (`/reload-plugins` usually fixes it).
+Three agents in the `coconut-team` plugin (marketplace `coconut`, repo `louishtrinh/Coconut-Team`), coordinated by Ly, the main session. They are invoked namespaced: `coconut-team:bob`. Each starts fresh and sees only its delegation prompt and the disk, so every handoff is written down. Never copy them into `.claude/agents/`: a same-named project agent silently overrides the plugin. If the team is missing in a web session, see `docs/USING-THE-TEAM.md` (`/reload-plugins` usually fixes it).
 
 | Agent | Role, owns the call on | Writes only |
 | :-- | :-- | :-- |
 | `coconut-team:bob` | Design: what gets built and how it feels | `docs/design/` |
 | `coconut-team:daisuki-chan` | Implementation: how it's built, correctness, performance | `src/` |
 | `coconut-team:hiram` | QA and security: whether it holds, what ships as a defect | `tests/` |
-| `coconut-team:amy` | Project manager: the record, routing, schedule | `.claude/project/` |
+| Ly (main session) | Project manager: the record, routing, schedule | `.claude/project/` |
 
-- **Order: Bob → Daisuki-chan → Hiram → Bob**, never in parallel. Amy runs at the start and end of a session and when direction changes.
+- **Order: Bob → Daisuki-chan → Hiram → Bob**, never in parallel.
+- `coconut-team:amy` is on ice (Big Coconut, 2026-12-02): Ly took over her work. She is not invoked until he brings her back.
 - **Delegation prompts carry paths:** design doc, decision numbers, files, done-criteria.
 - **Route by ownership.** A change that overturns a design decision goes to Bob; a defect goes to Daisuki-chan even if Hiram knows the fix. A change wanted in someone else's path is a report, not an edit.
 - **Handoffs are commits**, never copied folders.
 - **Nothing unrequested.** New features, options, dependencies, abstractions or files outside the plan are proposals. Making the requested thing work, verified, with its required failure handling, is not an addition.
 - The package scripts (`setup.bat`, `setup.sh`, `Launch.bat`, `release.bat`, `deploy.bat`), `CLAUDE.md` and `docs/USING-THE-TEAM.md` belong to nobody; changes to them are proposals to Big Coconut.
-- If Big Coconut improvises the same missing role three times, Amy writes it up in `ROSTER.md`. Hiring is his call.
+- If Big Coconut improvises the same missing role three times, Ly writes it up in `ROSTER.md`. Hiring is his call.
 
 ## 15. The project record
 
-`.claude/project/` is the agents' shared memory. All of it is committed. **Amy is the only writer**; everyone else reports to her. Every agent reads `DECISIONS.md` and `STATUS.md` before starting, and settled decisions are not reopened.
+`.claude/project/` is the agents' shared memory. All of it is committed. **Ly is the only writer**; agents report to Ly. Every agent reads `DECISIONS.md` and `STATUS.md` before starting, and settled decisions are not reopened.
 
 | File | Contents |
 | :-- | :-- |
@@ -113,22 +116,22 @@ Four agents in the `coconut-team` plugin (marketplace `coconut`, repo `louishtri
 | `ROSTER.md` | Team, roles, gaps |
 | `STATUS.md` | Current state, rewritten each run |
 | `LOG.md` | Full activity log. Append-only, never trimmed |
-| `DIGEST.md` | Amy's end-of-session TLDR, newest first: discussed, decided, went wrong, open. Read this first |
+| `DIGEST.md` | Ly's end-of-session TLDR, newest first: discussed, decided, went wrong, open. Read this first |
 | `BRANCHES.md` | Live feature branches: name, purpose, worktree, status |
 
-In the digest Amy also flags team problems across sessions (dropped handoffs, reopened decisions, repeated blockers) separately from project state.
+In the digest Ly also flags team problems across sessions (dropped handoffs, reopened decisions, repeated blockers) separately from project state, Ly's own mistakes included. While untested work is on main, `STATUS.md` line 1 says "Main is NOT releasable" and names the last tested build; after Hiram passes a gate it reads "Main is releasable at <hash>".
 
 ## 16. Feature branches (large or risky work only)
 
 Small programs build directly on `main`. Larger work uses a worktree, so the session stays on `main`; `Prototype/` is gitignored.
 
 1. **Bob** designs, commits to main.
-2. **Amy** runs `git worktree add Prototype/feature-y -b feature-y`, `/add-dir`s it, registers it in `BRANCHES.md`.
+2. **Ly** runs `git worktree add Prototype/feature-y -b feature-y`, `/add-dir`s it, registers it in `BRANCHES.md`.
 3. **Daisuki-chan** builds in `Prototype/feature-y/src/`, commits with `git -C Prototype/feature-y ...`, and pushes the branch.
 4. **Hiram** tests in `Prototype/feature-y/tests/`; defects loop back to Daisuki-chan on the branch.
 5. **Bob** approves the merge on the design holding up.
 6. **Daisuki-chan** merges from the session root (`git merge feature-y`), pushes, and owns conflicts. The merge is announced; rollback is `git revert`.
-7. **Amy** cleans up, only if merged, and updates `BRANCHES.md`:
+7. **Ly** cleans up, only if merged, and updates `BRANCHES.md`:
    `git merge-base --is-ancestor feature-y main && git worktree remove Prototype/feature-y && git branch -d feature-y`
    (Not `git branch --merged | grep`: worktree branches are marked `+`, so it never matches. Never `-D`.)
 

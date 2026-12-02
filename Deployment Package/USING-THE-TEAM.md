@@ -6,7 +6,7 @@ For Claude Code on the web (browser). No terminal needed.
 
 ## Who they are
 
-Four teammates. You talk to them by name, and the name has a `coconut-team:`
+Three teammates, coordinated by Ly (the main session). You talk to them by name, and the name has a `coconut-team:`
 prefix — that is how plugin agents work.
 
 | Say this | Who you get | Use them for |
@@ -14,7 +14,6 @@ prefix — that is how plugin agents work.
 | `coconut-team:bob` | Design director | What to build, how it should feel, is the idea any good |
 | `coconut-team:daisuki-chan` | Engineer | Building the thing Bob specified |
 | `coconut-team:hiram` | QA + security | Breaking it before your users do |
-| `coconut-team:amy` | Project manager | Keeping the record, telling you who is waiting on what |
 
 If you type just `bob`, nothing happens. It needs the full `coconut-team:bob`.
 
@@ -108,17 +107,17 @@ It adds about 2.5 seconds to the first session and nothing after that.
 
 **Run them one at a time, in order.** They cannot talk to each other. Each one
 reads what the last one left on disk, so running them at once just gets you
-four agents guessing.
+three agents guessing.
 
 The order that works:
 
 ```
-Amy      →  what is the state of things?
+Ly       →  what is the state of things?
 Bob      →  design it
 Daisuki  →  build it
 Hiram    →  break it
 Bob      →  does the design still hold?
-Amy      →  write down what happened
+Ly       →  write down what happened
 ```
 
 **Tell them where to look.** They start with an empty head. They cannot see
@@ -144,7 +143,7 @@ Ask, in a session:
 
 > Which coconut-team agents can you use?
 
-You should get four names, all starting with `coconut-team:`.
+You should get three names, all starting with `coconut-team:`.
 
 ---
 
@@ -157,13 +156,13 @@ You should get four names, all starting with `coconut-team:`.
 | Nothing found searching "coconut" on claude.ai | You are on the **Skills** tab | Switch to the **Plugins** tab — a plugin is not a skill |
 | Agents exist but ignore your instructions | You did not tell them where to look | Re-ask with the file path and folder named |
 | An agent edits the wrong folder | It went outside its lane | Tell me — that is a bug worth reporting, not something to work around |
-| Changes vanish between agents | Someone did not commit | Handoffs are commits. Ask Amy to check the record |
+| Changes vanish between agents | Someone did not commit | Handoffs are commits. Ask Ly to check the record |
 
 ---
 
 ## The one rule worth remembering
 
 **Nobody works in someone else's folder.** Bob writes designs, Daisuki writes
-code, Hiram writes tests, Amy writes the record. If Hiram finds a bug he
-reports it — he does not fix it. That is what keeps four agents from undoing
+code, Hiram writes tests, Ly writes the record. If Hiram finds a bug he
+reports it — he does not fix it. That is what keeps the agents from undoing
 each other's work.

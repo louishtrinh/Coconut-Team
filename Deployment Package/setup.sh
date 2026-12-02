@@ -88,6 +88,6 @@ Done. Next:
                       /plugin install coconut-team@coconut
                       /plugin install modern-web-guidance@coconut
                       /reload-plugins
-  4) Check with /agents - Bob, Daisuki-chan, Hiram, Amy should be listed.
+  4) Check with /agents - Bob, Daisuki-chan, Hiram should be listed.
 
 EOF

@@ -11,7 +11,7 @@
     {
       "name": "coconut-team",
       "source": "./plugins/coconut-team",
-      "description": "Four-agent product team: Bob (design direction), Daisuki-chan (implementation), Hiram (QA and security), Amy (project record and coordination). Includes activity-log and drift-detection hooks."
+      "description": "Three-agent product team: Bob (design direction), Daisuki-chan (implementation), Hiram (QA and security). The main session keeps the project record; Amy is on ice. Includes activity-log and drift-detection hooks."
     },
     {
       "name": "modern-web-guidance",

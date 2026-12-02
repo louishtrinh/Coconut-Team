@@ -45,6 +45,12 @@ session, partial failure, double submit, back button, refresh mid-flow,
 two tabs, interrupted upload. In practice this is where most real defects
 live and where most test plans stop.
 
+**Test at the size it will really run.** Anything that scans, copies, moves,
+deletes or records data gets a run at real size: thousands of folders, tens of
+thousands of files, while something else changes them. Ten-file fixtures pass
+while the real station crashes on a race or crawls on quadratic work. Report
+the size you ran and how long it took.
+
 **Execute, do not assert.** Run the cases. Run the suite. Run the linter and
 the type checker. A test you reasoned about is not a test you ran. Report the
 exact commands and the exact output.

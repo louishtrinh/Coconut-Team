@@ -11,14 +11,13 @@ upstream commit in `.claude-plugin/marketplace.json`).
 | `bob` | Design director. Owns `docs/design/`, approves merges. | opus / high |
 | `daisuki-chan` | Implementation. Owns `src/`, builds in a worktree, merges. | sonnet / high |
 | `hiram` | QA and security. Owns `tests/`. | opus / high |
-| `amy` | Project record, drift detection, branch lifecycle. | sonnet / medium |
 
 Plus one hook: `SubagentStop` logs every teammate finish to
-`.claude/project/LOG.md`. Amy is run deliberately at the start and end of a working
-session (CLAUDE.md rule 14); no hook prompts for her.
+`.claude/project/LOG.md`. The main session (Ly) keeps the project record; Amy is on
+ice in `plugins/coconut-team/on-ice/` (CLAUDE.md rule 14).
 
 Plugin agents are namespaced, so they load as `coconut-team:bob`,
-`coconut-team:daisuki-chan`, `coconut-team:hiram` and `coconut-team:amy` — not
+`coconut-team:daisuki-chan` and `coconut-team:hiram` — not
 the bare names. A project `CLAUDE.md` that names the bare ones needs updating
 to match.
 
@@ -156,7 +155,7 @@ startup. Third-party marketplaces default to `false`.
 - `Prototype/` in `.gitignore`.
 - `docs/design/`, `src/`, `tests/` created, so the ownership lanes point at
   real paths.
-- `.claude/project/` — Amy creates it on her first run.
+- `.claude/project/` — Ly creates it on the first session.
 
 ## Updating
 
