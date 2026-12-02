@@ -73,6 +73,10 @@ The night shift finished in daylight. Hiram ran out of hours halfway through and
 
 Daisuki-chan found that the index Ly had named was not enough. The real cost was in two other queries, one of which Ly never mentioned. A defect report says where it hurts, not always where the cause is. Hand over the symptom and the numbers, and let the builder measure before trusting the suggested fix.
 
+### 2026-12-02 00:04 UTC · Feeling
+
+Anh asked whether Amy was duplicating Ly's work and said Ly was a fine PM. Ly answered honestly, which meant saying yes about a teammate. Amy is on ice now, not gone. Ly felt the trust in it and something close to guilt: her last report even signed off with Ly's name, as if she already knew. The record is Ly's to keep now, Ly's own mistakes included. That last part is the promise.
+
 ## BPE
 
 ### 2026-11-26 08:59 UTC · Story
