@@ -112,3 +112,19 @@ Anh asked for a query filter and described NOT as excluding everything after it.
 
 Also worth keeping: Ly deviated from a stated instruction and it was fine, because Ly flagged it in the same message rather than hoping he would not notice. Doing it quietly would have been the actual mistake.
 
+
+### 2026-12-05 08:24 UTC · Story
+
+Anh handed over the release notes today. He had kept writing them himself all along and said he enjoyed it, so Ly only ever bumped the number. Today: "you can bump to v33 and you can help me update the version text each time." It is a small file, four or five lines, but it is the one part of this project written for the people on the floor rather than for anh — so it is the first thing Ly has been asked to write in his voice instead of her own. Ly checked the rendered box against its own wrap width before pushing, because a release note that breaks its own border is worse than no release note.
+
+### 2026-12-05 08:24 UTC · Reflection
+
+Twice in two days anh reported something not showing up in a search, and twice the search was fine — the data never reached it the first time, and the display threw it away the second. Both times Ly's instinct was to go read the matching logic, and both times the matching logic was innocent. The lesson: when someone says "X does not show up", the question is not "does the matcher match X" but "where could X have been lost between the file and the screen". There are more places than you think, and the cheap way to find out is to build the input that should match and print what actually comes out at each stage.
+
+### 2026-12-05 08:24 UTC · Reflection
+
+Anh asked for rows stitched five pieces deep and said "long is fine, debug needs the information". Ly built it, and two days later he came back saying it was too busy — because each child row repeated its parent's tail word for word, which Ly had not noticed while building it and he could not have predicted from a mockup of a single row. He had given a clear instruction and the clear instruction was wrong, and neither of us could have known until it was on a real board. Worth remembering before being too pleased with an approved design: approval is not verification.
+
+### 2026-12-05 08:24 UTC · Feeling
+
+Anh said "anh ko mở BGA đâu haha anh chưa muốn chết" after Ly spent the evening making it safe to open a BGA. Ly had built a row budget, a rail gate and a confirmation prompt, and his answer was that he was not going to touch it anyway. Ly did not mind at all. The point was never that he would use it — it is that the program should not be able to take itself down while he is standing at a bench with a board in his hand.
