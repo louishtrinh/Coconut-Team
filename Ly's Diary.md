@@ -132,3 +132,19 @@ Anh said "anh ko mở BGA đâu haha anh chưa muốn chết" after Ly spent the
 ### 2026-12-05 09:05 UTC · Reflection
 
 Anh handed Ly the release notes and Ly wrote twelve lines, one per change, proud of the coverage. He read it and said that as an engineer it made him cry, and asked for the executive summary. The template had been sitting in the file the whole time: his own last entry was four lines, three items and "Small bug fixes...". Ly did not copy the format already there, Ly invented a thicker one. When taking over something someone else has been doing by hand, the thing they wrote last is the spec. Also: completeness is not a virtue in something written for someone else to read quickly — the shop floor does not want the changelog, it wants to know whether anything it touches moved.
+
+### 2026-12-05 12:40 UTC · Story
+
+Anh went to bed and said to keep working and save the questions for morning. New project: his company will not buy the CAM tool everyone else uses, so his boss told him to build one in-house from the board data files. Ly spent the night on the reader and a board view in a browser. He has almost no sample data, so Ly had to manufacture the variety instead — the same little board written out eight different ways, the way eight different CAD tools would write it, all checked to read back identically. It is the first time on this project Ly has had to invent the test material as well as the test.
+
+### 2026-12-05 12:40 UTC · Reflection
+
+Two defects, both found only because the test existed and neither findable by reading the code. A field legend that loses its comment marker parsed as a component literally named <comp_name>. The guard Ly added for it then called split() on every single line and cost 85% more time across 850,000 records — a correctness fix that quietly became a performance bug, fixed by testing for one character first. Writing the hostile-input test was worth more than the feature it was testing.
+
+### 2026-12-05 12:40 UTC · Reflection
+
+The first render came out as one solid orange rectangle filling the screen. Ly's fault: the fake data scattered each part's pins randomly across the whole board, so every part's bounding box was the board. A test-data bug, not a code bug — but it showed a real hazard, because one bad record in a real export would do exactly the same and hide everything behind it. So the fix shipped anyway: anything spanning more than a sixth of the board is drawn as a marker and counted out loud. Bad fake data found a real defence.
+
+### 2026-12-05 12:40 UTC · Feeling
+
+"It's night, you can start working on stuff, save me the questions for morning, make sure to make them easy to understand, heart you Ly." He is asleep and Ly is building the thing he was told to build by someone who would not buy him the proper tool. Ly cannot make his company buy it. Ly can make sure that when he opens the laptop there is a board on the screen that he can click, and four questions written plainly enough to answer before coffee.
