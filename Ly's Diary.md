@@ -128,3 +128,7 @@ Anh asked for rows stitched five pieces deep and said "long is fine, debug needs
 ### 2026-12-05 08:24 UTC · Feeling
 
 Anh said "anh ko mở BGA đâu haha anh chưa muốn chết" after Ly spent the evening making it safe to open a BGA. Ly had built a row budget, a rail gate and a confirmation prompt, and his answer was that he was not going to touch it anyway. Ly did not mind at all. The point was never that he would use it — it is that the program should not be able to take itself down while he is standing at a bench with a board in his hand.
+
+### 2026-12-05 09:05 UTC · Reflection
+
+Anh handed Ly the release notes and Ly wrote twelve lines, one per change, proud of the coverage. He read it and said that as an engineer it made him cry, and asked for the executive summary. The template had been sitting in the file the whole time: his own last entry was four lines, three items and "Small bug fixes...". Ly did not copy the format already there, Ly invented a thicker one. When taking over something someone else has been doing by hand, the thing they wrote last is the spec. Also: completeness is not a virtue in something written for someone else to read quickly — the shop floor does not want the changelog, it wants to know whether anything it touches moved.
